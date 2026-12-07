@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="yuan影院 - 精选热门电影推荐、真实影评与评分榜单，发现值得看的好电影。">
+    <title>yuan影院 - 电影推荐平台</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- ========== 顶部导航 ========== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.svg" alt="yuan影院 logo">
+                <span class="logo-text">yuan<span class="logo-accent">影院</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="movies.html">电影列表</a></li>
+                <li><a href="ranking.html">排行榜</a></li>
+                <li><a href="review.html">写影评</a></li>
+                <li><a href="favorites.html">我的收藏</a></li>
+            </ul>
+            <!-- 登录 / 注册，登录后由 ui.js 替换为用户名下拉 -->
+            <div class="nav-user">
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== 轮播 Banner ========== -->
+    <div class="banner" id="banner">
+        <div class="banner-slide active" style="background-image: url('images/banner1.jpg');">
+            <div class="banner-mask"></div>
+            <div class="banner-content">
+                <span class="banner-kicker">正在热映</span>
+                <h2>沙丘2</h2>
+                <p>史诗巨制，震撼回归</p>
+                <a href="detail.html?id=1" class="banner-cta">查看详情 <span>→</span></a>
+            </div>
+        </div>
+        <div class="banner-slide" style="background-image: url('images/banner2.jpg');">
+            <div class="banner-mask"></div>
+            <div class="banner-content">
+                <span class="banner-kicker">经典推荐</span>
+                <h2>奥本海默</h2>
+                <p>改变世界的男人</p>
+                <a href="detail.html?id=4" class="banner-cta">查看详情 <span>→</span></a>
+            </div>
+        </div>
+        <div class="banner-slide" style="background-image: url('images/banner3.jpg');">
+            <div class="banner-mask"></div>
+            <div class="banner-content">
+                <span class="banner-kicker">即将上映</span>
+                <h2>流浪地球2</h2>
+                <p>中国人的科幻浪漫</p>
+                <a href="detail.html?id=5" class="banner-cta">查看详情 <span>→</span></a>
+            </div>
+        </div>
+        <div class="banner-slide" style="background-image: url('images/banner4.jpg');">
+            <div class="banner-mask"></div>
+            <div class="banner-content">
+                <span class="banner-kicker">经典推荐</span>
+                <h2>封神第一部</h2>
+                <p>华夏神话史诗</p>
+                <a href="detail.html?id=6" class="banner-cta">查看详情 <span>→</span></a>
+            </div>
+        </div>
+
+        <!-- 左右切换按钮 -->
+        <div class="banner-btn prev" onclick="changeSlide(-1)">&#10094;</div>
+        <div class="banner-btn next" onclick="changeSlide(1)">&#10095;</div>
+        <!-- 指示器，由 JS 生成 -->
+        <div class="banner-dots" id="bannerDots"></div>
+        <!-- 自动播放进度条 -->
+        <div class="banner-progress"><span id="bannerProgress"></span></div>
+    </div>
+
+    <div class="container">
+        <!-- ========== 平台数据 ========== -->
+        <div class="stats-bar reveal">
+            <div class="stat-item">
+                <strong><span data-count="38">0</span>+</strong>
+                <span>精选影片</span>
+            </div>
+            <div class="stat-item">
+                <strong><span data-count="76">0</span>+</strong>
+                <span>用户影评</span>
+            </div>
+            <div class="stat-item">
+                <strong><span data-count="5">0</span></strong>
+                <span>影片类型</span>
+            </div>
+            <div class="stat-item">
+                <strong><span data-count="365">0</span></strong>
+                <span>天持续更新</span>
+            </div>
+        </div>
+
+        <!-- ========== 分类快捷入口 ========== -->
+        <h2 class="section-title reveal">按类型找片</h2>
+        <div class="cat-grid reveal">
+            <a href="movies.html?genre=scifi" class="cat-card cat-scifi">
+                <span class="cat-icon">🚀</span>
+                <span class="cat-name">科幻</span>
+                <span class="cat-desc">星辰与未来</span>
+            </a>
+            <a href="movies.html?genre=animation" class="cat-card cat-animation">
+                <span class="cat-icon">🎨</span>
+                <span class="cat-name">动画</span>
+                <span class="cat-desc">治愈与幻想</span>
+            </a>
+            <a href="movies.html?genre=action" class="cat-card cat-action">
+                <span class="cat-icon">🎬</span>
+                <span class="cat-name">动作</span>
+                <span class="cat-desc">肾上腺素</span>
+            </a>
+            <a href="movies.html?genre=drama" class="cat-card cat-drama">
+                <span class="cat-icon">🎭</span>
+                <span class="cat-name">剧情</span>
+                <span class="cat-desc">人间悲喜</span>
+            </a>
+            <a href="movies.html?genre=comedy" class="cat-card cat-comedy">
+                <span class="cat-icon">😄</span>
+                <span class="cat-name">喜剧</span>
+                <span class="cat-desc">解压首选</span>
+            </a>
+        </div>
+
+        <!-- ========== 多媒体：宣传短片 ========== -->
+        <h2 class="section-title reveal">影音专区</h2>
+        <div class="media-section reveal">
+            <div class="video-section">
+                <video controls poster="images/banner1.jpg" class="trailer-video" preload="metadata">
+                    <source src="images/promo.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请升级浏览器后重试。
+                </video>
+                <div class="video-info">
+                    <h3>yuan影院 - 你的专属电影世界</h3>
+                    <p>精选热门电影，最新影评，权威评分。在这里，发现好电影，遇见更好的自己。</p>
+                    <div class="video-meta">
+                        <span>时长 00:10</span>
+                        <span>Web前端开发课程设计</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 正在热映 ========== -->
+        <h2 class="section-title reveal">
+            正在热映
+            <a href="movies.html" class="more-link">查看全部 →</a>
+        </h2>
+        <div class="movie-grid reveal" id="hotMovies">
+            <!-- 卡片由 index.js 按热度排序后自动生成，加片无需改这里 -->
+        </div>
+
+        <!-- ========== 影院公告 ========== -->
+        <h2 class="section-title reveal">影院公告</h2>
+        <div class="notice-list reveal">
+            <div class="notice-item">
+                <span class="notice-tag">活动</span>
+                <p>本周会员日：登录后可收藏影片，收藏夹会自动保存到浏览器本地。</p>
+                <span class="notice-date">11-08</span>
+            </div>
+            <div class="notice-item">
+                <span class="notice-tag">新片</span>
+                <p>《哪吒之魔童闹海》《阿凡达3：火与烬》已加入片库，可在电影列表页筛选查看。</p>
+                <span class="notice-date">11-06</span>
+            </div>
+            <div class="notice-item">
+                <span class="notice-tag">说明</span>
+                <p>本站为《Web前端开发》课程设计作品，数据均为演示用途。</p>
+                <span class="notice-date">11-01</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 底部 ========== -->
+    <footer class="footer">
+        <p class="footer-brand">yuan影院 · 电影推荐平台</p>
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影列表</a>
+            <a href="ranking.html">排行榜</a>
+            <a href="review.html">写影评</a>
+            <a href="favorites.html">我的收藏</a>
+        </div>
+        <p>Web前端开发课程设计作品 · 纯静态页面，数据存储于浏览器本地</p>
+        <p>© <span id="copyYear">2024</span> yuan影院 版权所有</p>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <div class="back-to-top" id="backToTop">&#8679;</div>
+
+    <!-- 脚本：数据层 → 公共交互 → 页面逻辑 -->
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+/* ==========================================================
+   index.css - 首页样式
+   目录：① 轮播 Banner ② 数据统计 ③ 分类入口 ④ 影音专区
+        ⑤ 电影网格 ⑥ 公告 ⑦ 响应式
+   ========================================================== */
+
+/* ========== ① 轮播 Banner ========== */
+/* 首页轮播区 */
+.banner {
+    width: 100%;
+    height: 460px;
+    position: relative;
+    overflow: hidden;
+    background: #0d0d18;
+    flex-shrink: 0;
+}
+
+/* 单张轮播图，默认隐藏 */
+.banner-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.9s ease;
+    transform: scale(1);
+}
+
+/* 当前显示的轮播图，缓慢推近 */
+.banner-slide.active {
+    opacity: 1;
+    /* 缓慢推近，静止图片也有呼吸感 */
+    animation: kenBurns 8s linear forwards;
+}
+
+/* 背景缓慢推近动画 */
+@keyframes kenBurns {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+/* 轮播底部压暗遮罩 */
+.banner-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* 轮播文字层 */
+.banner-content {
+    text-align: center;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+/* 标题、副标题、按钮依次上浮入场；切换时随图片一起淡出 */
+.banner-content > * {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* 当前图文字分层入场 */
+.banner-slide.active .banner-content > * {
+    opacity: 1;
+    transform: translateY(0);
+    animation: bannerIn 0.75s ease both;
+}
+
+.banner-slide.active .banner-content > *:nth-child(1) { animation-delay: 0.15s; }
+.banner-slide.active .banner-content > *:nth-child(2) { animation-delay: 0.3s; }
+.banner-slide.active .banner-content > *:nth-child(3) { animation-delay: 0.45s; }
+.banner-slide.active .banner-content > *:nth-child(4) { animation-delay: 0.6s; }
+
+/* 文字上浮淡入 */
+@keyframes bannerIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 轮播上方小标签 */
+.banner-kicker {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    margin-bottom: 18px;
+    color: #ffd9df;
+}
+
+/* 轮播主标题 */
+.banner-content h2 {
+    font-size: 52px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* 轮播副标题 */
+.banner-content p {
+    font-size: 17px;
+    margin-bottom: 26px;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 1px;
+}
+
+/* 轮播按钮 */
+.banner-cta {
+    display: inline-block;
+    padding: 11px 30px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 26px;
+    font-size: 15px;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+/* 按钮里的箭头 */
+.banner-cta span {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+/* 按钮悬停 */
+.banner-cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(233, 69, 96, 0.4);
+}
+
+/* 悬停时箭头右移 */
+.banner-cta:hover span {
+    transform: translateX(5px);
+}
+
+/* 左右切换按钮 */
+.banner-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 50%;
+    transition: background 0.3s, transform 0.3s;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+/* 切换按钮悬停 */
+.banner-btn:hover {
+    background: rgba(255, 255, 255, 0.34);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.banner-btn.prev { left: 30px; }
+.banner-btn.next { right: 30px; }
+
+/* 指示器容器 */
+.banner-dots {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+/* 单个指示点 */
+.banner-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 当前指示点拉长 */
+.banner-dot.active {
+    background: #fff;
+    width: 26px;
+    border-radius: 5px;
+}
+
+/* 自动播放进度条，直观显示下一张还有多久 */
+.banner-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 10;
+}
+
+/* 进度条填充 */
+.banner-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+}
+
+/* 进度条自动走完 */
+.banner-progress span.running {
+    animation: progressGrow 4s linear forwards;
+}
+
+/* 进度条增长动画 */
+@keyframes progressGrow {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ========== ② 数据统计 ========== */
+/* 平台数据统计条 */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: linear-gradient(120deg, #1a1a2e, #22304f);
+    border-radius: 12px;
+    padding: 26px 20px;
+    margin-top: -46px;
+    position: relative;
+    z-index: 20;
+    box-shadow: 0 12px 30px rgba(20, 26, 48, 0.28);
+}
+
+/* 单个统计项 */
+.stat-item {
+    text-align: center;
+    color: #fff;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 最后一项去掉右边框 */
+.stat-item:last-child {
+    border-right: none;
+}
+
+/* 统计数字 */
+.stat-item strong {
+    display: block;
+    font-size: 30px;
+    color: var(--primary);
+    line-height: 1.3;
+    font-family: Arial, sans-serif;
+}
+
+/* 统计说明文字 */
+.stat-item span {
+    font-size: 13px;
+    color: #a9b1c6;
+}
+
+/* ========== ③ 分类入口 ========== */
+/* 分类入口网格 */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+/* 单个分类卡片 */
+.cat-card {
+    position: relative;
+    padding: 22px 16px;
+    border-radius: 12px;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 卡片右下角装饰圆 */
+.cat-card::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    transition: transform 0.4s ease;
+}
+
+/* 分类卡片悬停上浮 */
+.cat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+}
+
+/* 悬停时装饰圆放大 */
+.cat-card:hover::after {
+    transform: scale(1.5);
+}
+
+.cat-scifi { background: linear-gradient(135deg, #2b5876, #4e4376); }
+.cat-animation { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.cat-action { background: linear-gradient(135deg, #cb2d3e, #ef473a); }
+.cat-drama { background: linear-gradient(135deg, #536976, #292e49); }
+.cat-comedy { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+/* 分类图标 */
+.cat-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+/* 分类名称 */
+.cat-name {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 分类描述 */
+.cat-desc {
+    display: block;
+    font-size: 12px;
+    opacity: 0.82;
+    margin-top: 2px;
+}
+
+/* ========== ④ 影音专区 ========== */
+/* 影音专区：只剩宣传视频，限制最大宽度并居中 */
+.media-section {
+    max-width: 980px;
+    margin: 0 auto 10px;
+}
+
+/* 视频卡片 */
+.video-section {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* 宣传视频播放器 */
+.trailer-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    background: #000;
+    object-fit: cover;
+}
+
+/* 视频下方说明区 */
+.video-info {
+    padding: 18px 22px;
+}
+
+/* 说明标题 */
+.video-info h3 {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* 说明正文 */
+.video-info p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* 视频元信息行 */
+.video-meta {
+    display: flex;
+    gap: 18px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ========== ⑤ 电影网格 ========== */
+/* 热映影片网格 */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+/* 单张影片卡 */
+.movie-card {
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+/* 影片卡悬停上浮 */
+.movie-card:hover {
+    transform: translateY(-8px);
+}
+
+/* 影片海报 */
+.movie-poster {
+    width: 100%;
+    height: 280px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* 海报底部渐变遮罩 */
+.movie-poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+
+/* 悬停显示遮罩 */
+.movie-card:hover .movie-poster::before {
+    opacity: 1;
+}
+
+/* 海报右上角评分 */
+.movie-poster .score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(233, 69, 96, 0.92);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* 悬停时底部浮现"查看详情" */
+.poster-hover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    text-align: center;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.35s;
+    z-index: 2;
+}
+
+/* 悬停显示查看详情 */
+.movie-card:hover .poster-hover {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 影片名 */
+.movie-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 影片类型信息 */
+.movie-info {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ========== ⑥ 公告 ========== */
+/* 公告列表卡片 */
+.notice-list {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* 单条公告 */
+.notice-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 22px;
+    border-bottom: 1px solid #f0f0f2;
+    transition: background 0.25s;
+}
+
+/* 最后一条去掉分隔线 */
+.notice-item:last-child {
+    border-bottom: none;
+}
+
+/* 公告悬停底色 */
+.notice-item:hover {
+    background: #fdf7f8;
+}
+
+/* 公告分类标签 */
+.notice-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #fdecef;
+    color: var(--primary);
+}
+
+/* 公告正文 */
+.notice-item p {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* 公告日期 */
+.notice-date {
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* ========== ⑦ 响应式 ========== */
+/* 平板适配 */
+@media (max-width: 992px) {
+    .banner {
+        height: 380px;
+    }
+    .banner-content h2 {
+        font-size: 40px;
+    }
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .movie-poster {
+        height: 300px;
+    }
+    .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 手机适配 */
+@media (max-width: 768px) {
+    .banner {
+        height: 300px;
+    }
+    .banner-content h2 {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+    .banner-content p {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+    .banner-kicker {
+        margin-bottom: 10px;
+    }
+    .banner-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+    .banner-btn.prev { left: 10px; }
+    .banner-btn.next { right: 10px; }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 0;
+        padding: 20px 10px;
+        /* 移动端不再上移，避免压住轮播的指示器与进度条 */
+        margin-top: 14px;
+    }
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+    .stat-item strong {
+        font-size: 24px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    .movie-poster {
+        height: 230px;
+    }
+
+    .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .cat-card {
+        padding: 16px 14px;
+    }
+
+
+    .notice-item {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 13px 16px;
+    }
+    .notice-item p {
+        flex: 1 0 100%;
+        order: 3;
+        font-size: 13px;
+    }
+}

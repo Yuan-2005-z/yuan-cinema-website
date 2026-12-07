@@ -1,0 +1,347 @@
+/* ==========================================================
+   auth.css - 登录 / 注册页样式
+   目录：① 页面布局 ② 左侧品牌区 ③ 表单卡片 ④ 输入增强
+        ⑤ 密码强度 ⑥ 响应式
+   ========================================================== */
+
+/* ========== ① 页面布局 ========== */
+/* 登录 / 注册页两栏外框 */
+.auth-page {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    max-width: 1200px;
+    margin: 34px auto;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 16px 50px rgba(20, 26, 48, 0.14);
+    min-height: 560px;
+}
+
+/* ========== ② 左侧品牌区 ========== */
+/* 左侧品牌图区域 */
+.auth-visual {
+    position: relative;
+    background: url("../images/banner2.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 50px 46px;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* 注册页换一张背景图 */
+.auth-visual-register {
+    background-image: url("../images/banner4.jpg");
+}
+
+/* 品牌图上的深色渐变遮罩 */
+.visual-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg, rgba(20, 22, 40, 0.92), rgba(88, 24, 42, 0.72));
+}
+
+/* 缓慢移动的光斑，给静态图加一点层次 */
+.auth-visual::after {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(233, 69, 96, 0.5), transparent 65%);
+    right: -90px;
+    bottom: -90px;
+    animation: glow 9s ease-in-out infinite alternate;
+}
+
+/* 光斑呼吸动画 */
+@keyframes glow {
+    from { transform: scale(1) translate(0, 0); opacity: 0.7; }
+    to { transform: scale(1.25) translate(-24px, -18px); opacity: 1; }
+}
+
+/* 品牌区文字内容 */
+.visual-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* 品牌区大标题 */
+.visual-content h2 {
+    font-size: 30px;
+    line-height: 1.45;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+/* 品牌区说明文字 */
+.visual-content > p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.9;
+    margin-bottom: 30px;
+    max-width: 360px;
+}
+
+/* 品牌区要点行 */
+.visual-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 11px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 要点前的序号 */
+.visual-list li span {
+    color: var(--primary);
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ========== ③ 表单卡片 ========== */
+/* 右侧表单区容器 */
+.auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+}
+
+/* 表单卡片 */
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 表单标题 */
+.auth-title {
+    font-size: 25px;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+/* 表单副标题 */
+.auth-subtitle {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-bottom: 28px;
+}
+
+/* ========== ④ 输入增强 ========== */
+/* 输入框外壳（相对定位放小眼睛） */
+.input-wrap {
+    position: relative;
+}
+
+/* 给右侧图标留出内边距 */
+.input-wrap .form-control {
+    padding-right: 42px;
+}
+
+/* 显示/隐藏密码按钮 */
+.pwd-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 6px;
+    opacity: 0.5;
+    transition: opacity 0.25s;
+    line-height: 1;
+}
+
+/* 按钮悬停变清晰 */
+.pwd-toggle:hover {
+    opacity: 1;
+}
+
+/* 输入框右侧的即时校验标记 */
+.field-mark {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 校验通过的绿色对勾 */
+.mark-ok {
+    color: #2ecc71;
+}
+
+/* 校验失败的红色叉 */
+.mark-bad {
+    color: var(--primary);
+}
+
+/* 记住我与忘记密码一行 */
+.remember-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* 复选框标签 */
+.remember-label {
+    font-size: 13px;
+    color: var(--text-light);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* 复选框尺寸与主题色 */
+.remember-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* 行内链接（用户协议） */
+.inline-link {
+    color: var(--primary);
+}
+
+/* 忘记密码链接 */
+.forgot-link {
+    font-size: 13px;
+    color: var(--primary);
+    transition: opacity 0.25s;
+}
+
+/* 忘记密码悬停 */
+.forgot-link:hover {
+    opacity: 0.75;
+}
+
+/* 协议勾选行 */
+.agree-row {
+    margin-bottom: 18px;
+}
+
+/* 主按钮 */
+.btn-auth {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 26px;
+    font-size: 16px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    margin-top: 4px;
+}
+
+/* 主按钮悬停 */
+.btn-auth:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(233, 69, 96, 0.32);
+}
+
+/* 主按钮按下 */
+.btn-auth:active {
+    transform: translateY(0);
+}
+
+/* 表单底部切换提示 */
+.auth-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+/* 底部链接 */
+.auth-footer a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* 底部小字说明 */
+.auth-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #b4b4bd;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* ========== ⑤ 密码强度 ========== */
+/* 密码强度条容器 */
+.pwd-strength {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+/* 单段强度条 */
+.pwd-strength .bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: #e8e8ee;
+    transition: background 0.3s;
+}
+
+/* 强度文字 */
+.pwd-strength em {
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--muted);
+    min-width: 62px;
+    text-align: right;
+}
+
+/* ========== ⑥ 响应式 ========== */
+/* 平板：隐藏左侧图，只留表单 */
+@media (max-width: 992px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 24px auto;
+        min-height: auto;
+    }
+    .auth-visual {
+        display: none;
+    }
+    .auth-panel {
+        padding: 40px 28px;
+    }
+}
+
+/* 手机：进一步压缩留白 */
+@media (max-width: 768px) {
+    .auth-page {
+        margin: 16px;
+        border-radius: 14px;
+    }
+    .auth-panel {
+        padding: 30px 20px;
+    }
+    .auth-title {
+        font-size: 22px;
+    }
+    .auth-subtitle {
+        margin-bottom: 22px;
+    }
+}

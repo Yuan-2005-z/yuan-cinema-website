@@ -1,0 +1,687 @@
+/* ==========================================================
+   detail.css - 电影详情页样式
+   目录：① 面包屑 ② 影片信息 ③ 评分与操作 ④ 影评区 ⑤ 在线观看 ⑥ 相关推荐 ⑦ 响应式
+   ========================================================== */
+
+/* ========== ① 面包屑 ========== */
+/* 面包屑导航：首页 / 电影列表 / 当前影片 */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 18px 0 0;
+}
+
+/* 面包屑里的可点链接 */
+.breadcrumb a {
+    color: var(--muted);
+    transition: color 0.25s;
+}
+
+/* 链接悬停变品牌红 */
+.breadcrumb a:hover {
+    color: var(--primary);
+}
+
+/* 最后一级为当前影片名 */
+.breadcrumb span:last-child {
+    color: var(--text);
+}
+
+/* ========== ② 影片信息 ========== */
+/* 影片信息卡片：左海报右文字 */
+.movie-detail {
+    display: flex;
+    gap: 40px;
+    margin: 20px 0 30px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* 海报区固定宽度 */
+.detail-poster {
+    flex-shrink: 0;
+}
+
+/* 主海报，底部压暗衬托评分 */
+.main-poster {
+    width: 300px;
+    height: 424px;
+    border-radius: 10px;
+    position: relative;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 26px;
+    background: #222 center/cover no-repeat;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+/* 底部渐变压暗，保证大号评分可读 */
+.main-poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 55%);
+}
+
+/* 海报上的评分：右上角胶囊，避免压住海报自带的片名 */
+.score-big {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(233, 69, 96, 0.92);
+    padding: 2px 14px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    font-family: Arial, sans-serif;
+}
+
+/* 剧照缩略图行 */
+.thumb-list {
+    display: flex;
+    gap: 8px;
+}
+
+/* 单张剧照缩略图 */
+.thumb {
+    width: 66px;
+    height: 88px;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 选中或悬停的缩略图 */
+.thumb.active,
+.thumb:hover {
+    opacity: 1;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* 右侧文字信息区 */
+.detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 影片标题 */
+.detail-info h1 {
+    font-size: 32px;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+/* 年份 / 类型 / 地区标签行 */
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* 单个信息标签 */
+.detail-meta span {
+    background: #f4f4f7;
+    padding: 3px 12px;
+    border-radius: 12px;
+}
+
+/* 评分标签单独配色 */
+.detail-meta .meta-score {
+    background: #fdecef;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* 剧情简介 */
+.detail-desc {
+    color: var(--text-light);
+    line-height: 1.85;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+/* 导演与主演行 */
+.director,
+.actors {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 7px;
+}
+
+/* 演职员标签加粗 */
+.director strong,
+.actors strong {
+    color: var(--text);
+}
+
+/* ========== ③ 评分与操作 ========== */
+/* 评分区 */
+.rating-section {
+    margin: 24px 0 0;
+    padding: 18px 20px;
+    background: #f9f9fb;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+/* 评分区小标题 */
+.rating-section h3 {
+    font-size: 15px;
+    color: var(--text);
+    margin-right: 4px;
+}
+
+/* 五颗星容器 */
+.star-rating {
+    display: inline-flex;
+    gap: 3px;
+    cursor: pointer;
+}
+
+/* 单颗星 */
+.star {
+    font-size: 26px;
+    color: #dcdce2;
+    transition: color 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+/* 点亮状态的星 */
+.star:hover,
+.star.active {
+    color: #ffb400;
+    transform: scale(1.08);
+}
+
+/* 评分文字说明 */
+.rating-text {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 收藏与写影评按钮行 */
+.action-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+/* 收藏按钮描边样式 */
+.btn-favorite,
+/* 写影评按钮主色样式 */
+.btn-review {
+    padding: 11px 28px;
+    border-radius: 26px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 收藏按钮描边样式 */
+.btn-favorite {
+    background: #fff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+/* 收藏按钮选中态 */
+.btn-favorite:hover,
+.btn-favorite.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(233, 69, 96, 0.32);
+}
+
+/* 写影评按钮主色样式 */
+.btn-review {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #fff;
+}
+
+/* 写影评按钮悬停 */
+.btn-review:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(233, 69, 96, 0.32);
+}
+
+/* ========== ④ 影评区 ========== */
+/* 影评区两栏布局 */
+.detail-body {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+/* 影评栏标题 */
+.review-column .section-title {
+    margin-top: 0;
+}
+
+/* 影评条数 */
+.review-total {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+/* 影评列表 */
+.review-list {
+    margin-bottom: 20px;
+}
+
+/* 单条影评卡片 */
+.review-item {
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: box-shadow 0.3s;
+}
+
+/* 影评卡片悬停 */
+.review-item:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* 自己的影评左侧加一条主色竖线 */
+.review-item.is-own {
+    border-left: 3px solid var(--primary);
+}
+
+/* 影评头部 */
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* 作者头像 */
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* 作者信息块 */
+.review-user {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 作者名 */
+.review-name {
+    display: block;
+    font-weight: bold;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* “我的影评”小标签 */
+.own-tag {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: normal;
+    color: var(--primary);
+    background: #fdecef;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-left: 6px;
+}
+
+/* 影评日期 */
+.review-time {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 星级与分数 */
+.review-score {
+    color: #ffb400;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* 影评正文 */
+.review-content {
+    color: var(--text-light);
+    line-height: 1.75;
+    font-size: 14px;
+}
+
+/* 删除按钮 */
+.review-del {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+/* 删除按钮悬停 */
+.review-del:hover {
+    color: var(--primary);
+}
+
+/* 暂无影评提示 */
+.review-empty {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 30px 0;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+}
+
+/* 快速发表表单 */
+.quick-review {
+    position: sticky;
+    top: 84px;
+}
+
+/* 快速发表表单卡片 */
+.quick-form {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* 最后一个字段组收紧底边距 */
+.quick-form .form-group:last-of-type {
+    margin-bottom: 12px;
+}
+
+/* 字数统计 */
+.word-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* 通栏按钮 */
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+
+/* 表单底部提示 */
+.form-tip {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* 提示隐藏时不占位 */
+.form-tip[hidden] {
+    display: none;
+}
+
+/* ========== ⑤ 在线观看 ========== */
+/* 标题右侧的说明标签 */
+.watch-note {
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+/* 观看区外框 */
+.watch-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+/* 平台按钮网格：桌面一行四个 */
+.watch-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* 单个平台按钮 */
+.watch-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 14px 8px;
+    border: 1px solid #ececf1;
+    border-radius: 8px;
+    background: #fafafc;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* 悬停时上浮并描边 */
+.watch-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 平台名称 */
+.watch-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* 平台补充说明 */
+.watch-sub {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* 各平台品牌色：B站粉 */
+.watch-bili .watch-name {
+    color: #fb7299;
+}
+
+/* 各平台品牌色：腾讯橙 */
+.watch-tx .watch-name {
+    color: #ff7d00;
+}
+
+/* 各平台品牌色：爱奇艺绿 */
+.watch-iqiyi .watch-name {
+    color: #00be06;
+}
+
+/* 各平台品牌色：优酷蓝 */
+.watch-youku .watch-name {
+    color: #1b9cfc;
+}
+
+/* 底部说明文字 */
+.watch-tip {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ========== ⑥ 相关推荐 ========== */
+/* 相关推荐网格 */
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+/* 推荐卡片 */
+.related-card {
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+/* 推荐卡片悬停 */
+.related-card:hover {
+    transform: translateY(-6px);
+}
+
+/* 推荐海报 */
+.related-poster {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    margin-bottom: 9px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* 推荐评分角标 */
+.related-score {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: rgba(233, 69, 96, 0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* 推荐片名 */
+.related-title {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 推荐元信息 */
+.related-meta {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* ========== ⑦ 响应式 ========== */
+@media (max-width: 992px) {
+    .movie-detail {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .main-poster {
+        width: 100%;
+        height: 320px;
+    }
+    .detail-body {
+        grid-template-columns: 1fr;
+    }
+    .quick-review {
+        position: static;
+    }
+    .related-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .related-poster {
+        height: 240px;
+    }
+}
+
+/* 手机：进一步压缩留白与字号 */
+@media (max-width: 768px) {
+    .movie-detail {
+        padding: 18px;
+        margin-top: 14px;
+    }
+    .detail-info h1 {
+        font-size: 23px;
+    }
+    .main-poster {
+        height: 260px;
+    }
+    .thumb {
+        width: 58px;
+        height: 78px;
+    }
+    .detail-desc {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+    .rating-section {
+        padding: 14px;
+    }
+    .star {
+        font-size: 23px;
+    }
+    .action-buttons {
+        gap: 10px;
+    }
+    .btn-favorite,
+    .btn-review {
+        flex: 1;
+        padding: 11px 0;
+        text-align: center;
+    }
+    .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .related-poster {
+        height: 200px;
+    }
+    .review-item {
+        padding: 15px 16px;
+    }
+    .review-score {
+        font-size: 12px;
+    }
+    .watch-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

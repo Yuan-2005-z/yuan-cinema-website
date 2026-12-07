@@ -1,0 +1,784 @@
+/* ==========================================================
+   common.css - 全站公共样式
+   目录：① 变量与重置 ② 导航栏 ③ 页脚 ④ 工具类 ⑤ 表单组件
+        ⑥ 提示框 ⑦ 响应式
+   ========================================================== */
+
+/* ========== ① 变量与重置 ========== */
+/* 全局变量：配色、圆角、阴影、导航高度 */
+:root {
+    --primary: #e94560;
+    --primary-dark: #d63850;
+    --dark: #1a1a2e;
+    --dark-2: #16213e;
+    --text: #333;
+    --text-light: #666;
+    --muted: #999;
+    --bg: #f5f5f5;
+    --card: #fff;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --nav-h: 64px;
+}
+
+/* 全局重置：所有元素清掉默认外边距与内边距，盒模型统一 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面基础字体与纵向弹性布局（页脚贴底） */
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    /* 用纵向弹性布局把页脚压到底部，短页面不会在下方留大片空白 */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* 顶部导航为 sticky，锚点跳转时留出间距 */
+    scroll-padding-top: var(--nav-h);
+}
+
+/* 链接去掉下划线、继承文字颜色 */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 列表去掉默认符号 */
+ul, ol {
+    list-style: none;
+}
+
+/* 图片限制最大宽度、按块级显示 */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* 表单控件继承页面字体 */
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+/* 自定义滚动条，避免默认样式与深色导航割裂 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+/* 滚动条滑块 */
+::-webkit-scrollbar-thumb {
+    background: #c9c9d1;
+    border-radius: 5px;
+}
+/* 滚动条滑块悬停 */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* ========== ② 顶部导航栏 ========== */
+/* 顶部导航：深色渐变、吸顶、投影 */
+.navbar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    height: var(--nav-h);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: height 0.3s ease, box-shadow 0.3s ease;
+    /* body 是弹性容器，导航与页脚不参与压缩 */
+    flex-shrink: 0;
+}
+
+/* 向下滚动后导航收缩，内容区可视面积更大 */
+.navbar.scrolled {
+    height: 54px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* 导航内容容器：定宽居中 */
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Logo：图形 + 文字组合 */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    margin-right: 38px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+/* Logo 图标尺寸与过渡 */
+.nav-logo img {
+    width: 30px;
+    height: 30px;
+    /* 悬停时图标轻微旋转，属于导航鼠标交互的一部分 */
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 悬停时图标旋转放大 */
+.nav-logo:hover img {
+    transform: rotate(-12deg) scale(1.1);
+}
+
+/* Logo 文字颜色 */
+.nav-logo .logo-text {
+    color: #fff;
+}
+
+/* 影院二字用品牌色 */
+.nav-logo .logo-accent {
+    color: var(--primary);
+}
+
+/* 导航链接列表 */
+.nav-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
+/* 单个导航项间距 */
+.nav-menu li {
+    margin-right: 30px;
+}
+
+/* 导航链接默认样式 */
+.nav-menu a {
+    color: #bfc5d2;
+    font-size: 15px;
+    padding: 6px 2px;
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* 下划线从中间向两端展开，鼠标移出时收回 */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+/* 悬停变白并轻微上移 */
+.nav-menu a:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* 悬停时下划线展开 */
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* 当前栏目高亮 */
+.nav-menu a.active {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* 右侧登录 / 已登录用户区 */
+.nav-user {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* 登录、注册按钮描边样式 */
+.nav-user > a {
+    color: #d5dae6;
+    font-size: 14px;
+    padding: 6px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* 按钮悬停填充 */
+.nav-user > a:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* 已登录状态 */
+.nav-user-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 20px;
+    transition: background 0.3s ease;
+}
+
+/* 悬停时加浅色底 */
+.nav-user-box:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 用户头像圆片 */
+.nav-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #ff8a5c);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 用户名，过长省略 */
+.nav-username {
+    color: #fff;
+    font-size: 14px;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 下拉菜单默认隐藏，悬停展开 */
+.nav-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 130px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    padding: 6px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.25s ease;
+}
+
+/* 悬停展开下拉菜单 */
+.nav-user-box:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(4px);
+}
+
+/* 下拉菜单项 */
+.nav-dropdown a {
+    display: block;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    transition: background 0.2s, color 0.2s;
+}
+
+/* 下拉项悬停高亮 */
+.nav-dropdown a:hover {
+    background: #fdf2f4;
+    color: var(--primary);
+}
+
+/* 移动端汉堡按钮，默认隐藏 */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 8px;
+}
+
+/* 汉堡按钮的三条横线 */
+.nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 展开时第一条线转斜杠 */
+.navbar.menu-open .nav-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+/* 展开时中间线隐藏 */
+.navbar.menu-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+/* 展开时第三条线转反斜杠 */
+.navbar.menu-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ========== ③ 页脚 ========== */
+/* 页脚：深色底、居中文字 */
+.footer {
+    background: var(--dark);
+    color: #8d93a1;
+    text-align: center;
+    padding: 34px 20px 26px;
+    margin-top: 50px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* 页脚段落间距 */
+.footer p {
+    margin: 5px 0;
+}
+
+/* 页脚链接行 */
+.footer .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 12px 0 14px;
+}
+
+/* 页脚链接颜色 */
+.footer .footer-links a {
+    color: #b6bccb;
+    transition: color 0.25s;
+}
+
+/* 页脚链接悬停 */
+.footer .footer-links a:hover {
+    color: var(--primary);
+}
+
+/* ========== ④ 工具类 ========== */
+/* 通用内容容器：定宽居中并撑满剩余高度 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    /* 撑满剩余高度，保证内容较少时页脚仍贴在视口底部 */
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* 区块标题：左侧竖线 + 右侧更多 */
+.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text);
+    margin: 30px 0 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 标题右侧查看全部链接 */
+.section-title .more-link {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--muted);
+    transition: color 0.25s;
+}
+
+/* 查看全部悬停 */
+.section-title .more-link:hover {
+    color: var(--primary);
+}
+
+/* 回到顶部 */
+.back-to-top {
+    position: fixed;
+    bottom: 50px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    font-size: 20px;
+    box-shadow: 0 2px 10px rgba(233, 69, 96, 0.4);
+    user-select: none;
+    z-index: 900;
+}
+
+/* 滚动后显示按钮 */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 按钮悬停上浮 */
+.back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(233, 69, 96, 0.6);
+}
+
+/* 滚动入场：默认下沉透明，进入视口后归位 */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* 进入视口后归位显示 */
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 通用卡片 */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ========== ⑤ 表单组件 ========== */
+/* 表单字段组 */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* 字段标签 */
+.form-label {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* 必填星号 */
+.form-label .required {
+    color: var(--primary);
+    margin-left: 2px;
+}
+
+/* 输入框基础样式 */
+.form-control {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* 输入框聚焦高亮 */
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.12);
+}
+
+/* 占位文字颜色 */
+.form-control::placeholder {
+    color: #bbb;
+}
+
+/* 校验状态：输入正确绿边，错误红边 + 轻微抖动 */
+.form-control.is-error {
+    border-color: var(--primary);
+    background: #fffafb;
+}
+
+/* 校验通过：绿色描边 */
+.form-control.is-ok {
+    border-color: #2ecc71;
+}
+
+/* 校验失败时的抖动动画 */
+.shake {
+    animation: shake 0.35s ease;
+}
+
+/* 抖动关键帧 */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-3px); }
+}
+
+/* 错误提示文字 */
+.error-msg {
+    display: block;
+    color: var(--primary);
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
+    transition: color 0.2s;
+}
+
+/* 字数统计（写影评、详情页快速发表共用） */
+.word-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* 星级选择器（写影评、详情页快速发表共用） */
+.star-select {
+    display: flex;
+    gap: 4px;
+    cursor: pointer;
+}
+
+/* 单颗可选星 */
+.star-option {
+    font-size: 27px;
+    color: #dcdce2;
+    transition: color 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+/* 选中的星变金色 */
+.star-option:hover,
+.star-option.active {
+    color: #ffb400;
+    transform: scale(1.1);
+}
+
+/* 按钮 */
+.btn-primary {
+    display: inline-block;
+    padding: 11px 28px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+/* 主按钮悬停 */
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(233, 69, 96, 0.35);
+}
+
+/* 次要按钮（描边） */
+.btn-ghost {
+    display: inline-block;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 次要按钮悬停 */
+.btn-ghost:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ========== ⑥ 轻提示 ========== */
+/* 轻提示条，默认隐藏 */
+.ui-toast {
+    position: fixed;
+    top: 86px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    background: rgba(26, 26, 46, 0.94);
+    color: #fff;
+    padding: 11px 24px;
+    border-radius: 26px;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 3000;
+    max-width: 80vw;
+    text-align: center;
+}
+
+/* 轻提示显示状态 */
+.ui-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* 成功类提示配色 */
+.ui-toast-success {
+    background: rgba(39, 174, 96, 0.96);
+}
+
+/* 错误类提示配色 */
+.ui-toast-error {
+    background: rgba(233, 69, 96, 0.96);
+}
+
+/* ========== ⑦ 响应式 ========== */
+/* 平板适配 */
+@media (max-width: 992px) {
+    .nav-menu li {
+        margin-right: 20px;
+    }
+    .nav-logo {
+        margin-right: 24px;
+    }
+}
+
+/* 手机适配：导航变下拉面板 */
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 56px;
+    }
+
+    .nav-container {
+        justify-content: space-between;
+        padding: 0 16px;
+    }
+
+    .nav-logo {
+        margin-right: 0;
+        font-size: 19px;
+        gap: 7px;
+    }
+
+    .nav-logo img {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* 移动端导航变成下拉面板 */
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: #16213e;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+        padding: 0 16px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar.menu-open .nav-menu {
+        max-height: 300px;
+        padding: 6px 16px 14px;
+    }
+
+    .nav-menu li {
+        margin: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-menu li:last-child {
+        border-bottom: none;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 13px 4px;
+    }
+
+    .nav-menu a::after {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-user {
+        gap: 8px;
+        margin-left: auto;
+        margin-right: 6px;
+    }
+
+    /* 移动端只保留登录入口，注册从登录页进入，避免挤压 */
+    .nav-user > a[href="register.html"] {
+        display: none;
+    }
+
+    .nav-user > a {
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .nav-username {
+        display: none;
+    }
+
+    .nav-user-box {
+        padding: 2px;
+    }
+
+    .section-title {
+        font-size: 19px;
+        margin: 24px 0 16px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 24px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* 尊重系统"减少动效"设置 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

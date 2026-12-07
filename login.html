@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="yuan影院用户登录，登录后可收藏影片、评分与发表影评。">
+    <title>登录 - yuan影院</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.svg" alt="yuan影院 logo">
+                <span class="logo-text">yuan<span class="logo-accent">影院</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影列表</a></li>
+                <li><a href="ranking.html">排行榜</a></li>
+                <li><a href="review.html">写影评</a></li>
+                <li><a href="favorites.html">我的收藏</a></li>
+            </ul>
+            <div class="nav-user">
+                <a href="login.html" class="active">登录</a>
+                <a href="register.html">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <!-- 左侧品牌区，移动端隐藏 -->
+        <div class="auth-visual">
+            <div class="visual-mask"></div>
+            <div class="visual-content">
+                <h2>每一部好电影<br>都值得被认真讨论</h2>
+                <p>登录后可收藏想看的影片、为看过的电影打分，并留下你的影评。</p>
+                <ul class="visual-list">
+                    <li><span>01</span> 18 部精选影片随时浏览</li>
+                    <li><span>02</span> 评分与收藏自动保存在本地</li>
+                    <li><span>03</span> 影评一键发布，随时管理</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 右侧表单区 -->
+        <div class="auth-panel">
+            <div class="auth-box">
+                <h2 class="auth-title">欢迎回来</h2>
+                <p class="auth-subtitle">登录 yuan影院，继续你的观影记录</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="loginUser">用户名</label>
+                        <div class="input-wrap">
+                            <input type="text" class="form-control" id="loginUser" placeholder="请输入用户名" autocomplete="username">
+                        </div>
+                        <span class="error-msg" id="loginUserError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPwd">密码</label>
+                        <div class="input-wrap">
+                            <input type="password" class="form-control" id="loginPwd" placeholder="请输入密码" autocomplete="current-password">
+                            <button type="button" class="pwd-toggle" data-target="loginPwd" title="显示密码">👁</button>
+                        </div>
+                        <span class="error-msg" id="loginPwdError"></span>
+                    </div>
+
+                    <div class="form-group remember-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberMe"> 记住我
+                        </label>
+                        <a href="javascript:;" class="forgot-link" id="forgotLink">忘记密码？</a>
+                    </div>
+
+                    <button type="submit" class="btn-auth">登 录</button>
+                </form>
+
+                <div class="auth-footer">
+                    还没有账号？<a href="register.html">立即注册</a>
+                </div>
+
+                <p class="auth-note">首次使用请先注册一个账号，数据仅保存在本机浏览器中。</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-brand">yuan影院 · 电影推荐平台</p>
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影列表</a>
+            <a href="ranking.html">排行榜</a>
+            <a href="review.html">写影评</a>
+            <a href="favorites.html">我的收藏</a>
+        </div>
+        <p>Web前端开发课程设计作品 · 纯静态页面，数据存储于浏览器本地</p>
+        <p>© <span id="copyYear">2024</span> yuan影院 版权所有</p>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">&#8679;</div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* ==========================================================
+   review.css - 写影评页样式
+   目录：① 页头 ② 表单布局 ③ 评分 ④ 实时预览 ⑤ 我的影评 ⑥ 响应式
+   ========================================================== */
+
+/* ========== ① 页头 ========== */
+/* 页头整体留白 */
+.page-head {
+    padding: 30px 0 20px;
+}
+
+/* 页头标题 */
+.page-head h1 {
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+/* 页头说明 */
+.page-head p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ========== ② 表单布局 ========== */
+/* 整体两栏：左边表单，右边预览 */
+.review-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+/* 表单卡片 */
+.review-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* 表单里的多行文本框 */
+.review-form textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.7;
+}
+
+/* 底部按钮组 */
+.form-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+/* 提交与重置按钮等分 */
+.form-actions .btn-primary,
+.form-actions .btn-ghost {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 15px;
+}
+
+/* ========== ③ 评分 ========== */
+/* 星星右侧的文字说明 */
+.rating-label {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    vertical-align: middle;
+}
+
+/* ========== ④ 实时预览 ========== */
+/* 预览区：跟随滚动固定 */
+.preview-box {
+    position: sticky;
+    top: 84px;
+}
+
+/* 预览区小标题 */
+.preview-box h3 {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--primary);
+}
+
+/* 预览卡片：虚线边框表示"预览" */
+.preview-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px dashed #e3e3ea;
+}
+
+/* 预览头部：头像、昵称、影片、星星同排 */
+.preview-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* 预览头像 */
+.preview-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #ff8a5c);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* 预览昵称 */
+.preview-name {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* 预览影片名 */
+.preview-movie {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 预览星级 */
+.preview-score {
+    margin-left: auto;
+    color: #ffb400;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* 未打分时星星用灰色，和已打分状态区分 */
+.preview-score.is-empty {
+    color: #d2d2da;
+}
+
+/* 预览标题 */
+.preview-title {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* 预览正文 */
+.preview-content {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.75;
+    word-break: break-word;
+}
+
+/* 预览区底部提示 */
+.preview-tip {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 14px;
+    padding: 0 4px;
+}
+
+/* ========== ⑤ 我的影评 ========== */
+/* 标题右侧的数量 */
+.review-total {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+/* 影评列表容器 */
+.my-review-list {
+    margin-bottom: 20px;
+}
+
+/* 单条影评卡片 */
+.my-review-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s;
+}
+
+/* 悬停时投影加深 */
+.my-review-item:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* 卡片头部：影片标签、星级、日期、删除 */
+.mr-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+/* 影片名标签 */
+.mr-movie {
+    font-size: 13px;
+    color: var(--primary);
+    background: #fdecef;
+    padding: 2px 10px;
+    border-radius: 12px;
+    transition: background 0.25s, color 0.25s;
+}
+
+/* 影片标签悬停：反色 */
+.mr-movie:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* 星级 */
+.mr-score {
+    color: #ffb400;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* 日期 */
+.mr-time {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 删除按钮 */
+.mr-del {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+/* 删除按钮悬停变红 */
+.mr-del:hover {
+    color: var(--primary);
+}
+
+/* 影评标题 */
+.mr-title {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+/* 影评正文 */
+.mr-content {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.75;
+    word-break: break-word;
+}
+
+/* 空状态提示 */
+.review-empty {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 34px 0;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+}
+
+/* ========== ⑥ 响应式 ========== */
+/* 平板及以下：两栏改一栏，预览挪到上方 */
+@media (max-width: 992px) {
+    /* 单栏布局 */
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* 预览取消粘性，并排到表单前面 */
+    .preview-box {
+        position: static;
+        order: -1;
+    }
+}
+
+/* 手机端：进一步压缩留白 */
+@media (max-width: 768px) {
+    /* 页头留白收紧 */
+    .page-head {
+        padding: 20px 0 14px;
+    }
+
+    /* 标题字号减小 */
+    .page-head h1 {
+        font-size: 21px;
+    }
+
+    /* 表单内边距减小 */
+    .review-form {
+        padding: 20px;
+    }
+
+    /* 按钮改为纵向排列，提交在上 */
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    /* 影评卡片内边距减小 */
+    .my-review-item {
+        padding: 15px 16px;
+    }
+
+    /* 删除按钮不再推到最右 */
+    .mr-del {
+        margin-left: 0;
+    }
+}

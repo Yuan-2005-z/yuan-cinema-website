@@ -1,0 +1,49 @@
+/* ==========================================================
+   favorites.css - 我的收藏页补充样式
+   说明：卡片与网格复用 movies.css，这里只处理页头与空状态
+   ========================================================== */
+
+/* 页头：标题区与清空按钮左右分布 */
+.fav-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* 页头标题：与下方说明文字拉开一点距离 */
+.fav-head h1 {
+    margin-bottom: 6px;
+}
+
+/* 清空按钮：比通用幽灵按钮小一号 */
+.fav-head .btn-ghost {
+    font-size: 13px;
+    padding: 8px 20px;
+    margin-bottom: 2px;
+}
+
+/* 空状态里的"去片库"按钮：与上方文字留一点间距 */
+.empty-state .btn-primary {
+    margin-top: 4px;
+}
+
+/* 收藏页的爱心按钮：不依赖鼠标悬停，直接常显 */
+.fav-list-fav {
+    opacity: 1;
+    transform: none;
+}
+
+/* 移动端：页头改为上下排列 */
+@media (max-width: 768px) {
+    /* 页头纵向对齐，避免按钮被挤到屏幕外 */
+    .fav-head {
+        align-items: flex-start;
+    }
+
+    /* 清空按钮取消底部微调 */
+    .fav-head .btn-ghost {
+        margin-bottom: 0;
+    }
+}

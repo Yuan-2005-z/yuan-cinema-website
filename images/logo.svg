@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="yuan影院 logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b81"/>
+      <stop offset="100%" stop-color="#d63850"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆角底 -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+  <!-- 胶片齿孔 -->
+  <g fill="#ffffff" opacity="0.55">
+    <rect x="7" y="10" width="4" height="7" rx="1.6"/>
+    <rect x="7" y="22" width="4" height="7" rx="1.6"/>
+    <rect x="7" y="34" width="4" height="7" rx="1.6"/>
+    <rect x="7" y="46" width="4" height="7" rx="1.6"/>
+    <rect x="53" y="10" width="4" height="7" rx="1.6"/>
+    <rect x="53" y="22" width="4" height="7" rx="1.6"/>
+    <rect x="53" y="34" width="4" height="7" rx="1.6"/>
+    <rect x="53" y="46" width="4" height="7" rx="1.6"/>
+  </g>
+  <!-- 播放三角 -->
+  <path d="M26 20.5 L26 43.5 L45 32 Z" fill="#ffffff"/>
+</svg>

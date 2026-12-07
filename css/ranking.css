@@ -1,0 +1,302 @@
+/* ==========================================================
+   ranking.css - 排行榜页样式
+   目录：① 页头 ② 榜单切换 ③ 榜单条目 ④ 响应式
+   ========================================================== */
+
+/* ========== ① 页头 ========== */
+/* 页头整体：标题与说明的上下留白 */
+.page-head {
+    padding: 30px 0 18px;
+}
+
+/* 页头主标题 */
+.page-head h1 {
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+/* 页头说明文字 */
+.page-head p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ========== ② 榜单切换 ========== */
+/* 标签容器：胶囊底 + 相对定位，供滑块绝对定位 */
+.rank-tabs {
+    display: inline-flex;
+    position: relative;
+    background: #fff;
+    border-radius: 26px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+/* 单个标签文字 */
+.rank-tab {
+    position: relative;
+    z-index: 2;
+    padding: 8px 26px;
+    font-size: 14px;
+    color: var(--text-light);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+    user-select: none;
+}
+
+/* 选中的标签：文字变白，底色由滑块提供 */
+.rank-tab.active {
+    color: #fff;
+}
+
+/* 滑块背景：跟随选中标签平移 */
+.rank-slider {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    height: calc(100% - 12px);
+    border-radius: 20px;
+    background: linear-gradient(120deg, var(--primary), #ff7a5c);
+    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1), width 0.35s;
+    z-index: 1;
+}
+
+/* ========== ③ 榜单条目 ========== */
+/* 列表容器：底部留白 */
+.rank-list {
+    margin-bottom: 20px;
+}
+
+/* 单条榜单：白色卡片横向排列 */
+.rank-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: rankIn 0.5s ease both;
+}
+
+/* 条目入场：从下方淡入上移 */
+@keyframes rankIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 悬停：整体右移并加深投影 */
+.rank-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* 名次数字 */
+.rank-number {
+    width: 38px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #c4c4cc;
+    font-family: Arial, sans-serif;
+}
+
+/* 第一名：金色 */
+.rank-item.top-1 .rank-number {
+    color: #f6c23e;
+    font-size: 26px;
+    text-shadow: 0 2px 8px rgba(246, 194, 62, 0.4);
+}
+
+/* 第二名：银色 */
+.rank-item.top-2 .rank-number {
+    color: #aab6c4;
+    font-size: 24px;
+}
+
+/* 第三名：铜色 */
+.rank-item.top-3 .rank-number {
+    color: #c9834a;
+    font-size: 22px;
+}
+
+/* 海报缩略图 */
+.rank-poster {
+    width: 66px;
+    height: 90px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* 中间信息区：占据剩余宽度 */
+.rank-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 片名 */
+.rank-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text);
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 元信息：年份、类型、地区 */
+.rank-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+/* 数值进度条底槽 */
+.rank-bar {
+    height: 5px;
+    background: #f0f0f4;
+    border-radius: 3px;
+    overflow: hidden;
+    max-width: 420px;
+}
+
+/* 进度条填充：用 scaleX 展开，避免宽度布局抖动 */
+.rank-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ff8a5c);
+    border-radius: 3px;
+    transform-origin: left center;
+    animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.15s;
+}
+
+/* 进度条展开关键帧 */
+@keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* 右侧分数区 */
+.rank-score {
+    text-align: right;
+    flex-shrink: 0;
+    width: 76px;
+}
+
+/* 分数数值 */
+.rank-score-num {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+    font-family: Arial, sans-serif;
+    line-height: 1.2;
+}
+
+/* 分数下方说明文字 */
+.rank-score-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ========== ④ 响应式 ========== */
+/* 移动端：整体缩小，标签等分 */
+@media (max-width: 768px) {
+    /* 页头留白收紧 */
+    .page-head {
+        padding: 20px 0 14px;
+    }
+
+    /* 页头标题字号减小 */
+    .page-head h1 {
+        font-size: 21px;
+    }
+
+    /* 标签容器撑满整行 */
+    .rank-tabs {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* 单个标签等分 */
+    .rank-tab {
+        flex: 1;
+        text-align: center;
+        padding: 8px 0;
+        font-size: 13px;
+    }
+
+    /* 条目间距与内边距收紧 */
+    .rank-item {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    /* 名次宽度收窄 */
+    .rank-number {
+        width: 24px;
+        font-size: 16px;
+    }
+
+    /* 前三名字号统一调小 */
+    .rank-item.top-1 .rank-number,
+    .rank-item.top-2 .rank-number,
+    .rank-item.top-3 .rank-number {
+        font-size: 19px;
+    }
+
+    /* 海报缩小 */
+    .rank-poster {
+        width: 52px;
+        height: 72px;
+    }
+
+    /* 片名字号减小 */
+    .rank-title {
+        font-size: 14px;
+    }
+
+    /* 元信息字号与间距减小 */
+    .rank-meta {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    /* 进度条变细 */
+    .rank-bar {
+        height: 4px;
+    }
+
+    /* 分数区收窄 */
+    .rank-score {
+        width: 52px;
+    }
+
+    /* 分数数值减小 */
+    .rank-score-num {
+        font-size: 19px;
+    }
+
+    /* 分数说明减小 */
+    .rank-score-label {
+        font-size: 11px;
+    }
+}

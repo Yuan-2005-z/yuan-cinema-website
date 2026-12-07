@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="yuan影院用户注册，注册后可收藏影片、评分与发表影评。">
+    <title>注册 - yuan影院</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.svg" alt="yuan影院 logo">
+                <span class="logo-text">yuan<span class="logo-accent">影院</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影列表</a></li>
+                <li><a href="ranking.html">排行榜</a></li>
+                <li><a href="review.html">写影评</a></li>
+                <li><a href="favorites.html">我的收藏</a></li>
+            </ul>
+            <div class="nav-user">
+                <a href="login.html">登录</a>
+                <a href="register.html" class="active">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <!-- 左侧品牌区，移动端隐藏 -->
+        <div class="auth-visual auth-visual-register">
+            <div class="visual-mask"></div>
+            <div class="visual-content">
+                <h2>加入 yuan影院<br>把你的观影清单留下来</h2>
+                <p>注册只需几秒，所有数据都保存在你自己的浏览器里，不上传服务器。</p>
+                <ul class="visual-list">
+                    <li><span>01</span> 收藏夹自动同步本机记录</li>
+                    <li><span>02</span> 评分与影评随时修改删除</li>
+                    <li><span>03</span> 登录状态可选择是否记住</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 右侧表单区 -->
+        <div class="auth-panel">
+            <div class="auth-box">
+                <h2 class="auth-title">创建账号</h2>
+                <p class="auth-subtitle">填写以下信息，开启你的影评之旅</p>
+
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="regUser">用户名</label>
+                        <div class="input-wrap">
+                            <input type="text" class="form-control" id="regUser" placeholder="3-16 位字母、数字或下划线" autocomplete="username">
+                            <span class="field-mark" id="regUserMark"></span>
+                        </div>
+                        <span class="error-msg" id="regUserError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regPwd">密码</label>
+                        <div class="input-wrap">
+                            <input type="password" class="form-control" id="regPwd" placeholder="6-16 位，建议包含字母和数字" autocomplete="new-password">
+                            <button type="button" class="pwd-toggle" data-target="regPwd" title="显示密码">👁</button>
+                        </div>
+                        <!-- 密码强度条 -->
+                        <div class="pwd-strength" id="pwdStrength">
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <em id="pwdStrengthText">未输入</em>
+                        </div>
+                        <span class="error-msg" id="regPwdError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regPwd2">确认密码</label>
+                        <div class="input-wrap">
+                            <input type="password" class="form-control" id="regPwd2" placeholder="请再次输入密码" autocomplete="new-password">
+                            <button type="button" class="pwd-toggle" data-target="regPwd2" title="显示密码">👁</button>
+                        </div>
+                        <span class="error-msg" id="regPwd2Error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regPhone">手机号</label>
+                        <div class="input-wrap">
+                            <input type="tel" class="form-control" id="regPhone" placeholder="请输入 11 位手机号" maxlength="11" autocomplete="tel">
+                            <span class="field-mark" id="regPhoneMark"></span>
+                        </div>
+                        <span class="error-msg" id="regPhoneError"></span>
+                    </div>
+
+                    <div class="form-group agree-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="agreeTerms">
+                            我已阅读并同意<a href="javascript:;" class="inline-link">《用户协议》</a>
+                        </label>
+                        <span class="error-msg" id="agreeError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-auth">注 册</button>
+                </form>
+
+                <div class="auth-footer">
+                    已有账号？<a href="login.html">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-brand">yuan影院 · 电影推荐平台</p>
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影列表</a>
+            <a href="ranking.html">排行榜</a>
+            <a href="review.html">写影评</a>
+            <a href="favorites.html">我的收藏</a>
+        </div>
+        <p>Web前端开发课程设计作品 · 纯静态页面，数据存储于浏览器本地</p>
+        <p>© <span id="copyYear">2024</span> yuan影院 版权所有</p>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">&#8679;</div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

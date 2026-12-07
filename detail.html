@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="yuan影院电影详情页，包含影片资料、剧照切换、星级评分、收藏与用户影评。">
+    <title>电影详情 - yuan影院</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.svg" alt="yuan影院 logo">
+                <span class="logo-text">yuan<span class="logo-accent">影院</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影列表</a></li>
+                <li><a href="ranking.html">排行榜</a></li>
+                <li><a href="review.html">写影评</a></li>
+                <li><a href="favorites.html">我的收藏</a></li>
+            </ul>
+            <div class="nav-user">
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 面包屑 -->
+        <div class="breadcrumb">
+            <a href="index.html">首页</a>
+            <span>/</span>
+            <a href="movies.html">电影列表</a>
+            <span>/</span>
+            <span id="crumbTitle">影片详情</span>
+        </div>
+
+        <!-- 电影基本信息 -->
+        <div class="movie-detail" id="movieDetail">
+            <div class="detail-poster">
+                <div class="main-poster" id="mainPoster">
+                    <span class="score-big" id="scoreBig">9.0</span>
+                </div>
+                <div class="thumb-list" id="thumbList"></div>
+            </div>
+
+            <div class="detail-info">
+                <h1 id="detailTitle">加载中…</h1>
+                <div class="detail-meta" id="detailMeta"></div>
+                <p class="detail-desc" id="detailDesc"></p>
+                <div class="director" id="detailDirector"></div>
+                <div class="actors" id="detailActors"></div>
+
+                <!-- 评分模块 -->
+                <div class="rating-section">
+                    <h3>我要评分</h3>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <span class="rating-text" id="ratingText">点击星星打分</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-favorite" id="btnFavorite">♡ 收藏</button>
+                    <button type="button" class="btn-review" id="btnGoReview">✎ 写影评</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 影评区：列表 + 快速发表 -->
+        <div class="detail-body">
+            <section class="review-column">
+                <h2 class="section-title">
+                    用户影评
+                    <span class="review-total" id="reviewCount">0 条</span>
+                </h2>
+                <div class="review-list" id="reviewList"></div>
+            </section>
+
+            <aside class="quick-review">
+                <h2 class="section-title">快速发表</h2>
+                <form id="quickReviewForm" class="quick-form">
+                    <div class="form-group">
+                        <label class="form-label">你的评分 <span class="required">*</span></label>
+                        <div class="star-select" id="quickStars">
+                            <span class="star-option" data-value="1">★</span>
+                            <span class="star-option" data-value="2">★</span>
+                            <span class="star-option" data-value="3">★</span>
+                            <span class="star-option" data-value="4">★</span>
+                            <span class="star-option" data-value="5">★</span>
+                        </div>
+                        <span class="error-msg" id="quickRatingError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">影评内容 <span class="required">*</span></label>
+                        <textarea class="form-control" id="quickContent" rows="5" placeholder="说说你的观影感受，至少 10 个字…"></textarea>
+                        <div class="word-count"><span id="quickCount">0</span> / 300 字</div>
+                        <span class="error-msg" id="quickContentError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">发表影评</button>
+                    <p class="form-tip" id="loginTip">当前未登录，提交时会先跳转到登录页。</p>
+                </form>
+            </aside>
+        </div>
+
+        <!-- 在线观看：跳转到各正版平台的官方搜索结果页 -->
+        <h2 class="section-title">
+            在线观看
+            <span class="watch-note">官方平台入口</span>
+        </h2>
+        <div class="watch-box">
+            <div class="watch-links" id="watchLinks"></div>
+            <p class="watch-tip">
+                以上为各平台官方搜索页，是否免费或需要会员以平台页面为准。本站不提供片源，只做入口聚合。
+            </p>
+        </div>
+
+        <!-- 相关推荐 -->
+        <h2 class="section-title">
+            相关推荐
+            <a href="movies.html" class="more-link">更多同类 →</a>
+        </h2>
+        <div class="related-grid" id="relatedList"></div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-brand">yuan影院 · 电影推荐平台</p>
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影列表</a>
+            <a href="ranking.html">排行榜</a>
+            <a href="review.html">写影评</a>
+            <a href="favorites.html">我的收藏</a>
+        </div>
+        <p>Web前端开发课程设计作品 · 纯静态页面，数据存储于浏览器本地</p>
+        <p>© <span id="copyYear">2024</span> yuan影院 版权所有</p>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">&#8679;</div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>
