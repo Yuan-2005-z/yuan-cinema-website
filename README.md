@@ -23,15 +23,55 @@ Web 前端开发课程设计 · 纯静态电影推荐网站
 
 ## 界面预览
 
-| 首页 | 电影列表 |
-| :---: | :---: |
-| ![首页](docs/screenshots/01-index.png) | ![电影列表](docs/screenshots/02-movies.png) |
-| **排行榜** | **电影详情** |
-| ![排行榜](docs/screenshots/03-ranking.png) | ![电影详情](docs/screenshots/04-detail.png) |
-| **写影评** | **我的收藏** |
-| ![写影评](docs/screenshots/05-review.png) | ![我的收藏](docs/screenshots/06-favorites.png) |
-| **登录** | **注册** |
-| ![登录](docs/screenshots/07-login.png) | ![注册](docs/screenshots/08-register.png) |
+以下为网站每个页面的实际运行截图，按导航顺序排列。
+
+### 首页
+
+<img src="docs/screenshots/01-index.png" alt="首页" width="100%">
+
+全屏轮播 Banner、平台数据看板、按类型找片、热门推荐与高分榜单。
+
+### 电影列表
+
+<img src="docs/screenshots/02-movies.png" alt="电影列表" width="100%">
+
+38 部影片，支持类型、地区、排序三种筛选条件与片名 / 导演 / 演员关键词搜索。
+
+### 排行榜
+
+<img src="docs/screenshots/03-ranking.png" alt="排行榜" width="100%">
+
+热度榜与评分榜双榜单，前三名使用特殊样式突出展示。
+
+### 电影详情
+
+<img src="docs/screenshots/04-detail.png" alt="电影详情" width="100%">
+
+海报、评分、上映信息、剧情简介、导演与主演，支持剧照切换、收藏、星级评分和影评展示。
+
+### 写影评
+
+<img src="docs/screenshots/05-review.png" alt="写影评" width="100%">
+
+选择影片、10 分制打分、填写影评内容并发布。
+
+### 我的收藏
+
+<img src="docs/screenshots/06-favorites.png" alt="我的收藏" width="100%">
+
+收藏影片卡片列表，支持取消收藏与一键清空，数据保存在浏览器本地。
+
+### 登录
+
+<img src="docs/screenshots/07-login.png" alt="登录" width="100%">
+
+用户名与密码登录，支持「记住我」；登录态由 localStorage / sessionStorage 管理。
+
+### 注册
+
+<img src="docs/screenshots/08-register.png" alt="注册" width="100%">
+
+用户名、手机号、密码与确认密码校验，注册成功后密码以散列形式保存在本地。
 
 ---
 
